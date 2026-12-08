@@ -38,7 +38,7 @@ tblMine(:, 1:5)
 %[text] 2. Add the name to `names` and `create` of `SamplingRuleFactory`, one line each
 %[text] 3. Put it on the stage with `MobilitySetup().with('samplingRules', ["mine","greedy"])`; `PredictionExperiment` and `Ablation` use it unchanged
 %[text] 4. Following `spreadRulePicksCenterThenCorner` in `tests/tBasicExamples.m`, write a test on a small point set whose answer you can work out by hand \
-%[text] A prediction method is added in the same way through `Predictor` (`fit` → `predict`) and `PredictorFactory`, a mobility model through `MobilityModel` (`edgeMobility`), and a field through `Field` (`value`). Worked examples are in Part C of the supplement `docs/supplement.pdf` and in `code/README.md`. When you change the numbers of an existing part, state the intent through the tolerance of the equivalence tests (`tests/t*Equivalence.m`).
+%[text] A prediction method is added in the same way through `Predictor` (`fit` → `predict`) and `PredictorFactory`, a mobility model through `MobilityModel` (`edgeMobility`), and a field through `Field` (`value`). The existing classes of each package serve as templates, and the list of parts is in `code/README.md`. When you change the numbers of an existing part, state the intent through the tolerance of the equivalence tests (`tests/t*Equivalence.m`).
 %%
 %[text] ## Summary
 %[text] - `Ablation.sweep(base, variants, ...)` makes a table that changes one setting at a time; `regionsSeen` and `sigmaMin` prevent misreading

@@ -25,7 +25,7 @@ tbl = fieldgsp.experiment.Ablation.sweep(base,variants,'dt',0.05,'noiseRel',0.01
 
 ## Tutorials
 
-[`tutorial/en/`](tutorial/en/) has five plain-text Live Scripts (`.m`, MATLAB R2025a or later).
+[`tutorial/en/`](tutorial/en/) (English) and [`tutorial/ja/`](tutorial/ja/) (Japanese) each have the same five plain-text Live Scripts (`.m`, MATLAB R2025a or later).
 They run the components one by one, in this order: from the field to the regions, points and graph and GFT, mobility and observation sets, estimation and prediction, ablation and extension.
 Each takes from a few seconds to about 20 seconds. Outputs are not embedded, so open them in the Live Editor and run them.
 

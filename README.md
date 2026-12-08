@@ -51,7 +51,7 @@ To reproduce the paper:
 matlab -batch "run('examples/icassp2027/reproduce_paper.m')"
 ```
 
-To learn the components one at a time, open the Live Scripts in [`code/tutorial/en/`](code/tutorial/en/) in the Live Editor and run them in order.
+To learn the components one at a time, open the Live Scripts in [`code/tutorial/en/`](code/tutorial/en/) (English) or [`code/tutorial/ja/`](code/tutorial/ja/) (Japanese) in the Live Editor and run them in order.
 
 To run the tests, from the root of the repository:
 
