@@ -3,6 +3,7 @@ classdef MobilityCase
 %   Built in the order field → Chebyshev representation → basins → regions → point process → edges → true mobility → nominal and true GFT → observation sets → excitations.
 %   Random numbers are consumed in the same order as in the legacy script: rng(seedPoints) → points, rng(seedRandomSet) → random set → uniform excitation f0{1}.
 %   All properties are public, so variants with replaced components (ablations) can be made with with*().
+%   The comments (a)-(d) mark the steps of the procedure in the paper (Sec. 4; rows of Table 1). Step (e) is estimator() with EstimationExperiment and PredictionExperiment.
     properties (SetAccess = private)
         setup fieldgsp.experiment.MobilitySetup
         field                                   % fieldgsp.field.Field (analytic expression)
@@ -31,16 +32,22 @@ classdef MobilityCase
         function obj = MobilityCase(setup)
             obj.setup = setup; T = setup.temperature;
             rng(setup.seedPoints)
+            % (a) field: the terrain U and its Chebyshev representation (T and the kernel k come from the setup)
             obj.field = fieldgsp.field.TerrainPotential(setup.chanSlope);
             obj.cheb = fieldgsp.field.ChebyshevField.fit(obj.field,setup.chebDegree,setup.chebNodes);
+            % (b) regions: the basins of the gradient flow of U, merged below T
             obj.partition = fieldgsp.partition.BasinPartition(obj.cheb,T,setup.basinGrid,setup.barrier());
+            % (c) discretization: the N points of mu_N and the field at the points
             obj.pts = 2*rand(setup.numNodes,2)-1;
             obj.uval = obj.cheb.value(obj.pts(:,1),obj.pts(:,2));
+            % (b) regions, continued: split the channel into bed and slopes, and label the points
             obj.regions = fieldgsp.partition.RegionLabels(obj.partition,obj.cheb,setup.depthDelta);
             obj.lab = obj.regions.label(obj.pts);
+            % (c) discretization, continued: join each point to its k nearest neighbors; the generator of Proposition 1
             obj.kernel = fieldgsp.graph.KnnKernel(setup.numNeighbors,setup.kernelScale);
             obj.generator = fieldgsp.graph.LangevinGenerator(obj.kernel);
             [obj.mi,obj.mj] = obj.kernel.edges(obj.pts);
+            % True mobility (Table 1 (c); generates the data, unknown to the estimator) and the region-constant model fitted in (e)
             obj.truth = fieldgsp.mobility.LeveeTruth(setup.leveeMob,obj.lab==1);
             obj.truth.riverValue = setup.riverValue; obj.truth.outsideValue = setup.outsideValue;
             if ~isempty(setup.regionValues)                   % true value of each region (the channel-bed nodes are overwritten by riverValue)
@@ -51,8 +58,10 @@ classdef MobilityCase
             obj.mobNodeTrue = info.mobNode;
             obj.model = fieldgsp.mobility.RegionConstantModel(obj.lab,setup.ifacePairs);
             obj.kappaRef = obj.referenceValues();
+            % GFT of the nominal (kappa = 1) and the true operator
             obj.gftNom = fieldgsp.graph.FieldGFT.build(obj.pts,obj.uval,T,obj.generator,[]);
             obj.gftTrue = fieldgsp.graph.FieldGFT.build(obj.pts,obj.uval,T,obj.generator,[],obj.MedgeTrue);
+            % (d) observation: the observation sets S (greedy, random, ...) and the excitations f0
             obj.sets = obj.buildSets();
             yc = -0.64 + 0.12*sin(3.0*(-0.6));
             obj.f0 = {rand(setup.numNodes,1), exp(-((obj.pts(:,1)+0.6).^2 + (obj.pts(:,2)-yc).^2)/(2*0.15^2))};

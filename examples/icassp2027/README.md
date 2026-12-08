@@ -28,6 +28,21 @@ Requirements: MATLAB with Optimization Toolbox (`lsqnonlin`) and Statistics and 
 | Fig. 3 | Field and observation points, true edge mobility, error over time, water mass | 4 | `figures.mobilityFigure` |
 | Fig. 4 | Sensitivity heat map and error dot plot | 4 | `figures.errorsFigure` |
 
+## Steps of the procedure
+
+The procedure of the paper (Sec. 4) has five steps, each a row of Table 1. Steps (a) to (d) use only the field; step (e) uses the data.
+`experiment.MobilityCase` builds (a) to (d) in this order, with a comment at each step.
+
+| Step | What is done | Part of `reproduce_paper.m` | Library (`code/+fieldgsp/`) |
+|---|---|---|---|
+| (a) field | The terrain U, its Chebyshev representation, T and the kernel | 1 | `field.TerrainPotential`, `field.ChebyshevField`, `graph.KnnKernel` |
+| (b) regions | Basins of the gradient flow of U, merged below T; the channel split into bed and slopes | 1 | `partition.BasinPartition`, `partition.RegionLabels` |
+| (c) discretization | N points, k nearest neighbors, the generator and its GFT | 1 | `graph.KnnKernel`, `graph.LangevinGenerator`, `graph.FieldGFT` |
+| (d) observation | The observation set S (greedy or random); Δt and J | 1 | `sampling.SamplingRuleFactory`; `experiment.MobilitySetup` (Δt, J) |
+| (e) mobility, prediction | Nonlinear least squares in log κ from three starts; prediction of a new excitation | 2, 3 | `mobility.RegionConstantModel`, `estimation.MobilityEstimator`, `estimation.MultiStartLsq`, `experiment.EstimationExperiment`, `experiment.PredictionExperiment` |
+
+The true mobility that generates the data (`mobility.LeveeTruth`, Table 1 (c)) is set in part 1 and is not seen by the estimator.
+
 Settings: `rng(7)`, N = 100 points, T = 0.07, k = 10 neighbors, channel slope 0.3, B = 5 regions (bed, slp, w2, w3, w4),
 true mobility 4 in the river, 0.2 on the banks and 0.8 on land, P = 6 parameters, M = 5 observation points,
 J = 72 samples at Δt = 0.05, noise 0 and 1%.

@@ -13,6 +13,9 @@
 %     2. estimates the mobility from each observation set and computes the sensitivities (Sec. 5.2),
 %     3. predicts a new excitation and scores it against the oracle (Sec. 5.3),
 %     4. writes Figs. 2-4 as PDF and PNG.
+%   The procedure of the paper (Sec. 4) is steps (a)-(e), each a row of Table 1. Steps (a)-(d) use only
+%   the field and are done in part 1; step (e) uses the data and is done in parts 2 and 3.
+%   examples/icassp2027/README.md lists the classes behind each step.
 %   Output: results/icassp2027/ (figures and reproduce_paper.mat). The folder is not tracked.
 %
 %   Requires Optimization Toolbox (lsqnonlin) and Statistics and Machine Learning Toolbox (pdist2).
@@ -31,9 +34,9 @@ warnIds = ["fieldgsp:lsq:atBound","fieldgsp:lsq:notConverged","fieldgsp:lsq:extr
 warnState = arrayfun(@(id) warning('off',id),warnIds);
 restoreWarnings = onCleanup(@() arrayfun(@(s) warning(s),warnState));
 
-%% 1. Setup (Table 1)
+%% 1. Setup (Table 1): steps (a)-(d) of the procedure, from the field alone
 setup = fieldgsp.experiment.MobilitySetup();     % defaults = the setup of the paper
-c = setup.build();                               % field -> regions -> points -> true mobility -> GFT -> observation sets
+c = setup.build();                               % (a) field -> (b) regions -> (c) points, edges (and the true mobility, GFT) -> (d) observation sets
 
 N = size(c.pts,1); B = c.numRegion(); P = c.numParam();
 M = numel(c.sets(1).idx); J = setup.numTime; dt = 0.05;
@@ -53,7 +56,7 @@ for is = 1:numel(c.sets)
         strjoin(regionShort(c.lab(c.sets(is).idx)),' '));
 end
 
-%% 2. Estimation without noise and sensitivity (Sec. 5.2, Fig. 4(a))
+%% 2. Step (e), mobility: estimation without noise and sensitivity (Sec. 5.2, Fig. 4(a))
 estOut = fieldgsp.experiment.EstimationExperiment().run(c);
 fprintf('\n== Estimated mobility, noise-free, uniform excitation, dt = %g  (true: %s)\n',dt,mat2str(round(c.kappaRef.',3)));
 for r = estOut.results
@@ -62,7 +65,7 @@ for r = estOut.results
     end
 end
 
-%% 3. Prediction against the oracle (Sec. 5.3, Fig. 4(b))
+%% 3. Step (e), prediction: against the oracle (Sec. 5.3, Fig. 4(b))
 %   E(set, method, 3) = eps_f and E(set, method, 5) = eps_p for the new excitation at all N points.
 noiseList = [0 0.01];
 predOut = cell(size(noiseList));
