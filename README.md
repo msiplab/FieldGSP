@@ -76,4 +76,5 @@ MIT License. See [`LICENSE`](LICENSE).
 
 ## Acknowledgement
 
+The authors thank Hiroyasu Yasuda (The University of Tokyo) and Kiyoshi Hayasaka (Niigata University) for their advice.
 This work was supported by JSPS KAKENHI Grant Numbers JP26H02490 and JP24K21314.
