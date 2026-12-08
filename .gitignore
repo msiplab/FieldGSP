@@ -1,0 +1,17 @@
+# MATLAB Drive metadata
+.MATLABDriveTag
+**/.MATLABDriveTag
+
+# MATLAB scratch
+*.asv
+*.m~
+slprj/
+
+# Computed results and generated figures (reproduce them with the scripts)
+/results/
+
+# Output folder of the legacy supplement-table scripts (the supplement is not part of this repository)
+/docs/
+
+# buildtool cache
+.buildtool/
