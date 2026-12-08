@@ -93,8 +93,8 @@ fprintf('    noise 1%%: eps_f = %.2g%%, eps_p = %.2g%%, kappa_b = %.3f (true %.2
 fig2 = fieldgsp.figures.fieldGftFigure(c,outDir);
 fig3 = fieldgsp.figures.mobilityFigure(c,estOut,predOut{2},outDir);        % Fig. 3(c) uses the 1% noise prediction
 fig4 = fieldgsp.figures.errorsFigure(c,estOut,predOut{1},outDir);          % Fig. 4(b) of the submitted paper: noise-free
-fig4n = fieldgsp.figures.errorsFigure(c,estOut,predOut{2},outDir);         % the same figure from the 1% noise prediction
-fprintf('\n== Figures\n    Fig. 2  %s\n    Fig. 3  %s\n    Fig. 4  %s\n    Fig. 4 (1%% noise)  %s\n',fig2,fig3,fig4,fig4n);
+fig4r = fieldgsp.figures.errorsFigure(c,estOut,predOut{2},outDir,'sensDt',dt);   % Fig. 4 of the revised paper: 1% noise in (b), sensitivity of the dt = 0.05 record in (a)
+fprintf('\n== Figures\n    Fig. 2  %s\n    Fig. 3  %s\n    Fig. 4 (submitted)  %s\n    Fig. 4 (revised)    %s\n',fig2,fig3,fig4,fig4r);
 
 kappaRef = c.kappaRef; sets = c.sets;
 save(fullfile(outDir,'reproduce_paper.mat'),'setup','kappaRef','sets','estOut','predOut','noiseList');

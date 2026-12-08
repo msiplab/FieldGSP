@@ -61,7 +61,8 @@ Notes:
 - The script also reports a third observation set, `field` (the deepest point of each region, chosen from the field alone). The paper reports the greedy and random sets.
 - With 1% noise the regional mobilities stay within 7.8% of the truth (w2 = 0.738). The submitted manuscript says 3%; this is corrected in the final version.
 - The random set has no point that sees well 3, so its κ for w3 goes to the lower bound (printed as 0). Without noise this set is weakly identified, and the digits of its row can differ between MATLAB releases and operating systems. The greedy rows and the 1% noise rows agreed on the machines we tried.
-- `fig_mobility_errors.pdf` is Fig. 4 as submitted (noise-free prediction in panel (b)); `fig_mobility_errors_noise0.01.pdf` is the same figure from the 1% noise prediction.
+- Fig. 4 is written in two versions. `fig_mobility_errors.pdf` is the figure as submitted: noise-free prediction in panel (b), and in panel (a) the sensitivity of a record with Δt = 0.5. `fig_mobility_errors_noise0.01_sens0.05.pdf` is the figure of the revised paper: 1% noise in panel (b), which reproduces across machines, and in panel (a) the sensitivity of the same record as the estimation (Δt = 0.05). The pattern of panel (a) is the same in both.
+- The figure functions take `'print',true` for a print-friendly drawing (vector patches instead of images, line styles that survive grayscale).
 - The figures are written at their final size (9 pt text). Include them in LaTeX at natural size.
 
 ## Relation to the original scripts
